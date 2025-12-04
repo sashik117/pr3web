@@ -1,0 +1,13 @@
+<h1>All posts</h1>
+
+<a href="/posts/new">Create new post</a>
+
+<ul>
+    <th:block th:each="p : ${posts}">
+        <li>
+            <a th:href="@{'/posts/' + ${p.slug}}"
+               th:text="${p.title}"></a>
+            (by <span th:text="${p.author.name}"></span>)
+        </li>
+    </th:block>
+</ul>
